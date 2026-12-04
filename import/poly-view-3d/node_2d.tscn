@@ -1,0 +1,281 @@
+[gd_scene format=3 uid="uid://dx7xjdnt37kh7"]
+
+[ext_resource type="Script" uid="uid://be648kkha6r52" path="res://girar.gd" id="1_0e48y"]
+[ext_resource type="Script" uid="uid://bl2i5sf0axld8" path="res://3d.gd" id="1_k73cj"]
+[ext_resource type="Script" uid="uid://ccms5lb31kgik" path="res://camera_3d.gd" id="2_epypp"]
+[ext_resource type="Script" uid="uid://ddgymdshl0q8k" path="res://x.gd" id="3_epypp"]
+[ext_resource type="Script" uid="uid://bltowf4klct4l" path="res://remdimensionar_opções.gd" id="3_kdubu"]
+[ext_resource type="Script" uid="uid://dj8aorfbw0bkh" path="res://z.gd" id="4_0hol4"]
+[ext_resource type="Script" uid="uid://ctw42ff6x85pa" path="res://objetos.gd" id="4_d21ai"]
+[ext_resource type="Script" uid="uid://cf3yd1wl6a22k" path="res://y.gd" id="5_q6r6c"]
+[ext_resource type="ArrayMesh" uid="uid://b1otk48th8v5l" path="res://Prisma de Base Hexagonal.obj" id="6_d2bti"]
+[ext_resource type="ArrayMesh" uid="uid://b2tl2mow78cfu" path="res://Prisma de Base Pentagonal.obj" id="7_ta5nu"]
+[ext_resource type="Script" uid="uid://b7vgkf8a08lk6" path="res://planificação.gd" id="8_4d7sh"]
+[ext_resource type="ArrayMesh" uid="uid://dw22gede0u4xh" path="res://Piramide de Base Quadrada.obj" id="8_flf07"]
+[ext_resource type="LabelSettings" uid="uid://dhklc8yoegahp" path="res://fontes/Normal.tres" id="8_hqns4"]
+[ext_resource type="Script" uid="uid://062mdio78hhx" path="res://cor.gd" id="8_rj586"]
+[ext_resource type="ArrayMesh" uid="uid://ghgr2gxr2len" path="res://Piramide de Base Pentagonal.obj" id="9_k73cj"]
+[ext_resource type="Script" uid="uid://cwcclu28kw1nq" path="res://aviso.gd" id="11_nr8wp"]
+[ext_resource type="Script" uid="uid://cwpdalsudhrnc" path="res://resultado.gd" id="11_x0ka3"]
+[ext_resource type="Script" uid="uid://4kp2mmots31e" path="res://copiar.gd" id="12_x0ka3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_sn0t7"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0e48y"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_epypp"]
+sky_material = SubResource("ProceduralSkyMaterial_0e48y")
+
+[sub_resource type="Environment" id="Environment_0hol4"]
+background_mode = 2
+sky = SubResource("Sky_epypp")
+
+[node name="Node2D" type="Node2D" unique_id=684749422]
+
+[node name="tela inicial" type="Node2D" parent="." unique_id=1792887192]
+
+[node name="3D" type="SubViewportContainer" parent="tela inicial" unique_id=2003553599]
+offset_right = 1152.0
+offset_bottom = 648.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch = true
+script = ExtResource("1_k73cj")
+
+[node name="tela" type="SubViewport" parent="tela inicial/3D" unique_id=840316541]
+handle_input_locally = false
+size = Vector2i(1152, 648)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+
+[node name="parte 3D" type="Node3D" parent="tela inicial/3D/tela" unique_id=658863784]
+
+[node name="luz" type="DirectionalLight3D" parent="tela inicial/3D/tela/parte 3D" unique_id=2014264980]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0.71052754, 2.4613395, -1.2306696)
+shadow_enabled = true
+
+[node name="mesh" type="MeshInstance3D" parent="tela inicial/3D/tela/parte 3D" unique_id=113953594]
+mesh = SubResource("BoxMesh_sn0t7")
+script = ExtResource("1_0e48y")
+
+[node name="Camera3D" type="Camera3D" parent="tela inicial/3D/tela/parte 3D" unique_id=707368135 node_paths=PackedStringArray("alvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.3283927)
+script = ExtResource("2_epypp")
+alvo = NodePath("../mesh")
+
+[node name="fundo" type="WorldEnvironment" parent="tela inicial/3D/tela/parte 3D" unique_id=1789247752]
+environment = SubResource("Environment_0hol4")
+
+[node name="FoldableContainer" type="FoldableContainer" parent="." unique_id=908858933]
+custom_minimum_size = Vector2(351, 623)
+offset_left = 879.0
+offset_right = 1230.0
+offset_bottom = 623.0
+title = "propriedades"
+script = ExtResource("3_kdubu")
+largura_alvo = 351.0
+
+[node name="scrool" type="ScrollContainer" parent="FoldableContainer" unique_id=1392336215]
+layout_mode = 2
+
+[node name="TabContainer" type="TabContainer" parent="FoldableContainer/scrool" unique_id=443350394]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="Geral" type="VBoxContainer" parent="FoldableContainer/scrool/TabContainer" unique_id=1865712752]
+layout_mode = 2
+size_flags_horizontal = 3
+metadata/_tab_index = 0
+
+[node name="objetos" type="MenuButton" parent="FoldableContainer/scrool/TabContainer/Geral" unique_id=1078735821 node_paths=PackedStringArray("alvo_mesh")]
+layout_mode = 2
+text = "tipos de objeto"
+flat = false
+script = ExtResource("4_d21ai")
+alvo_mesh = NodePath("../../../../../tela inicial/3D/tela/parte 3D/mesh")
+formas_extras = Array[Mesh]([ExtResource("6_d2bti"), ExtResource("7_ta5nu"), ExtResource("8_flf07"), ExtResource("9_k73cj")])
+
+[node name="tamanho" type="HBoxContainer" parent="FoldableContainer/scrool/TabContainer/Geral" unique_id=1317543881]
+layout_mode = 2
+
+[node name="X" type="LineEdit" parent="FoldableContainer/scrool/TabContainer/Geral/tamanho" unique_id=1064245492 node_paths=PackedStringArray("alvo_mesh")]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Tamanho X"
+script = ExtResource("3_epypp")
+alvo_mesh = NodePath("../../../../../../tela inicial/3D/tela/parte 3D/mesh")
+
+[node name="Z" type="LineEdit" parent="FoldableContainer/scrool/TabContainer/Geral/tamanho" unique_id=791212499 node_paths=PackedStringArray("alvo_mesh")]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Tamanho Z"
+script = ExtResource("4_0hol4")
+alvo_mesh = NodePath("../../../../../../tela inicial/3D/tela/parte 3D/mesh")
+
+[node name="Y" type="LineEdit" parent="FoldableContainer/scrool/TabContainer/Geral/tamanho" unique_id=758938620 node_paths=PackedStringArray("alvo_mesh")]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Tamanho Y"
+script = ExtResource("5_q6r6c")
+alvo_mesh = NodePath("../../../../../../tela inicial/3D/tela/parte 3D/mesh")
+
+[node name="Texto planificação" type="Label" parent="FoldableContainer/scrool/TabContainer/Geral" unique_id=561332843]
+layout_mode = 2
+text = "Planificação do objeto:"
+label_settings = ExtResource("8_hqns4")
+
+[node name="planificação" type="Control" parent="FoldableContainer/scrool/TabContainer/Geral" unique_id=2002302373 node_paths=PackedStringArray("alvo_mesh")]
+custom_maximum_size = Vector2(220, 220)
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("8_4d7sh")
+alvo_mesh = NodePath("../../../../../tela inicial/3D/tela/parte 3D/mesh")
+cor_preenchimento = Color(0, 0, 0, 1)
+cor_aviso = Color(1, 0.2901961, 0, 1)
+limite_faces = 71
+
+[node name="Aviso" type="Label" parent="FoldableContainer/scrool/TabContainer/Geral" unique_id=158906226]
+visible = false
+layout_mode = 2
+text = "Planificações não funciona para todos os objetos, objetos redondos utiliza muitas faces pois pra o computador não existe redondo"
+label_settings = ExtResource("8_hqns4")
+autowrap_mode = 3
+script = ExtResource("11_nr8wp")
+
+[node name="Cor" type="VBoxContainer" parent="FoldableContainer/scrool/TabContainer" unique_id=1046395683]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="faces" type="HBoxContainer" parent="FoldableContainer/scrool/TabContainer/Cor" unique_id=1651899873]
+layout_mode = 2
+
+[node name="texto" type="Label" parent="FoldableContainer/scrool/TabContainer/Cor/faces" unique_id=1844500873]
+layout_mode = 2
+text = "face "
+label_settings = ExtResource("8_hqns4")
+
+[node name="SpinBox" type="SpinBox" parent="FoldableContainer/scrool/TabContainer/Cor/faces" unique_id=549767411]
+layout_mode = 2
+
+[node name="cor" type="ColorPicker" parent="FoldableContainer/scrool/TabContainer/Cor" unique_id=937309949 node_paths=PackedStringArray("alvo_mesh")]
+layout_mode = 2
+script = ExtResource("8_rj586")
+alvo_mesh = NodePath("../../../../../tela inicial/3D/tela/parte 3D/mesh")
+qtd_pulsadas = 13
+velocidade_pulsada = 4.0
+intensidade_pulso = 0.85
+
+[node name="Medidas" type="VBoxContainer" parent="FoldableContainer/scrool/TabContainer" unique_id=1820853704]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="texto1" type="Label" parent="FoldableContainer/scrool/TabContainer/Medidas" unique_id=298205808]
+layout_mode = 2
+text = "tamanho do objeto que sera comparado(normal 1):"
+label_settings = ExtResource("8_hqns4")
+autowrap_mode = 3
+
+[node name="SpinBox" type="SpinBox" parent="FoldableContainer/scrool/TabContainer/Medidas" unique_id=56967638]
+layout_mode = 2
+max_value = 9.223372e+18
+value = 1.0
+
+[node name="OptionButton" type="OptionButton" parent="FoldableContainer/scrool/TabContainer/Medidas" unique_id=2002184058]
+layout_mode = 2
+item_count = 13
+popup/item_0/text = "mm"
+popup/item_0/id = 0
+popup/item_1/text = "cm"
+popup/item_1/id = 1
+popup/item_2/text = "dm"
+popup/item_2/id = 2
+popup/item_3/text = "m"
+popup/item_3/id = 3
+popup/item_4/text = "dam"
+popup/item_4/id = 4
+popup/item_5/text = "hm"
+popup/item_5/id = 5
+popup/item_6/text = "km"
+popup/item_6/id = 6
+popup/item_7/text = "polegada"
+popup/item_7/id = 7
+popup/item_8/text = "pé"
+popup/item_8/id = 8
+popup/item_9/text = "jarda"
+popup/item_9/id = 9
+popup/item_10/text = "milha terrestre"
+popup/item_10/id = 10
+popup/item_11/text = "milha nautica"
+popup/item_11/id = 11
+popup/item_12/text = "ano luz"
+popup/item_12/id = 12
+
+[node name="Resultado" type="Label" parent="FoldableContainer/scrool/TabContainer/Medidas" unique_id=198357697 node_paths=PackedStringArray("alvo_mesh")]
+layout_mode = 2
+text = "Escolha o tamanho do objeto e
+a medida"
+label_settings = ExtResource("8_hqns4")
+script = ExtResource("11_x0ka3")
+alvo_mesh = NodePath("../../../../../tela inicial/3D/tela/parte 3D/mesh")
+spin_box_path = NodePath("../SpinBox")
+option_button_path = NodePath("../OptionButton")
+
+[node name="Licenças" type="VBoxContainer" parent="FoldableContainer/scrool/TabContainer" unique_id=2051872710]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="titulo" type="Label" parent="FoldableContainer/scrool/TabContainer/Licenças" unique_id=311682977]
+layout_mode = 2
+text = "Licenças e Créditos"
+label_settings = ExtResource("8_hqns4")
+horizontal_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="FoldableContainer/scrool/TabContainer/Licenças" unique_id=134167104]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "• [b]Modelo / Forma:[/b] Prisma de base Hexagonal
+• [b]Origem:[/b] Thingiverse (usuário Oficinas_4_IFMS_JD)
+• [b]Alterações:[/b] Alterado para uso no projeto
+• [b]Licença:[/b] Creative Commons - Attribution (CC BY)
+
+• [b]Modelo / Forma:[/b] Prisma de base Pentagonal
+• [b]Origem:[/b] Thingiverse (usuário Oficinas_4_IFMS_JD)
+• [b]Alterações:[/b] Alterado para uso no projeto
+• [b]Licença:[/b] Creative Commons - Attribution (CC BY)"
+
+[node name="Apoiar" type="VBoxContainer" parent="FoldableContainer/scrool/TabContainer" unique_id=865930812]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 4
+
+[node name="Texto" type="Label" parent="FoldableContainer/scrool/TabContainer/Apoiar" unique_id=1318321317]
+layout_mode = 2
+text = "Agradeço por utilizar esta ferramenta. Se você puder e quiser contribuir com o projeto, muito obrigado pelo apoio; qualquer valor é bem-vindo. Utilize a chave Pix abaixo para enviar sua contribuição."
+label_settings = ExtResource("8_hqns4")
+autowrap_mode = 3
+
+[node name="chave" type="Label" parent="FoldableContainer/scrool/TabContainer/Apoiar" unique_id=1714370330]
+layout_mode = 2
+text = "petrus.scds@gmail.com"
+horizontal_alignment = 1
+
+[node name="Copiar" type="Button" parent="FoldableContainer/scrool/TabContainer/Apoiar" unique_id=320533888]
+layout_mode = 2
+script = ExtResource("12_x0ka3")
+
+[node name="Timer" type="Timer" parent="." unique_id=159487512]
+autostart = true
+
+[connection signal="erro_limite_faces" from="FoldableContainer/scrool/TabContainer/Geral/planificação" to="FoldableContainer/scrool/TabContainer/Geral/Aviso" method="_on_planificação_erro_limite_faces"]
+[connection signal="value_changed" from="FoldableContainer/scrool/TabContainer/Cor/faces/SpinBox" to="FoldableContainer/scrool/TabContainer/Cor/cor" method="_on_spin_box_value_changed"]
+[connection signal="color_changed" from="FoldableContainer/scrool/TabContainer/Cor/cor" to="FoldableContainer/scrool/TabContainer/Cor/cor" method="_on_color_changed"]
+[connection signal="value_changed" from="FoldableContainer/scrool/TabContainer/Medidas/SpinBox" to="FoldableContainer/scrool/TabContainer/Medidas/Resultado" method="_on_spin_box_value_changed"]
+[connection signal="item_selected" from="FoldableContainer/scrool/TabContainer/Medidas/OptionButton" to="FoldableContainer/scrool/TabContainer/Medidas/Resultado" method="_on_option_button_item_selected"]

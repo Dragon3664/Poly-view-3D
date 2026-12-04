@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://dx7xjdnt37kh7"]
+
+[ext_resource type="Script" uid="uid://be648kkha6r52" path="res://girar.gd" id="1_0e48y"]
+[ext_resource type="Script" uid="uid://dw154w343faa0" path="res://propriedades.gd" id="2_0e48y"]
+[ext_resource type="Script" uid="uid://ccms5lb31kgik" path="res://camera_3d.gd" id="2_epypp"]
+[ext_resource type="Shader" uid="uid://3pgjlj213usi" path="res://grid.gdshader" id="3_0hol4"]
+[ext_resource type="Script" uid="uid://cc5m3ib6uyilp" path="res://grid.gd" id="4_q6r6c"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_riqys"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0e48y"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_epypp"]
+sky_material = SubResource("ProceduralSkyMaterial_0e48y")
+
+[sub_resource type="Environment" id="Environment_0hol4"]
+background_mode = 2
+sky = SubResource("Sky_epypp")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0hol4"]
+render_priority = 0
+shader = ExtResource("3_0hol4")
+shader_parameter/cor_fundo = Color(0.15, 0.15, 0.15, 0)
+shader_parameter/cor_linha_fina = Color(0.4, 0.4, 0.4, 0.5)
+shader_parameter/cor_linha_grossa = Color(0.6, 0.6, 0.6, 0.8)
+shader_parameter/tamanho_celula = 1.0
+shader_parameter/fator_grossa = 10.0
+shader_parameter/largura_fina = 0.06
+shader_parameter/largura_grossa = 0.12
+shader_parameter/raio_inicio = 15.0
+shader_parameter/raio_fim = 35.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sn0t7"]
+lightmap_size_hint = Vector2i(12, 12)
+material = SubResource("ShaderMaterial_0hol4")
+
+[node name="Node2D" type="Node2D" unique_id=684749422]
+
+[node name="tela inicial" type="Node2D" parent="." unique_id=1792887192]
+
+[node name="3D" type="SubViewportContainer" parent="tela inicial" unique_id=2003553599]
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="tela" type="SubViewport" parent="tela inicial/3D" unique_id=840316541]
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="parte 3D" type="Node3D" parent="tela inicial/3D/tela" unique_id=658863784]
+
+[node name="luz" type="DirectionalLight3D" parent="tela inicial/3D/tela/parte 3D" unique_id=2014264980]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="mesh" type="MeshInstance3D" parent="tela inicial/3D/tela/parte 3D" unique_id=113953594]
+mesh = SubResource("BoxMesh_riqys")
+script = ExtResource("1_0e48y")
+
+[node name="Camera3D" type="Camera3D" parent="tela inicial/3D/tela/parte 3D" unique_id=707368135 node_paths=PackedStringArray("alvo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.3283927)
+script = ExtResource("2_epypp")
+alvo = NodePath("../mesh")
+
+[node name="fundo" type="WorldEnvironment" parent="tela inicial/3D/tela/parte 3D" unique_id=1789247752]
+environment = SubResource("Environment_0hol4")
+
+[node name="grid" type="MeshInstance3D" parent="tela inicial/3D/tela/parte 3D" unique_id=860431534 node_paths=PackedStringArray("camera", "cubo")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, -1.5774331, 0)
+mesh = SubResource("PlaneMesh_sn0t7")
+script = ExtResource("4_q6r6c")
+camera = NodePath("../Camera3D")
+cubo = NodePath("../mesh")
+velocidade_suavizacao = null
+
+[node name="FoldableContainer" type="FoldableContainer" parent="tela inicial" unique_id=908858933]
+offset_left = 830.0
+offset_right = 1152.0
+offset_bottom = 648.0
+title = "propriedades"
+
+[node name="propriedades" type="Tree" parent="tela inicial/FoldableContainer" unique_id=936518018 node_paths=PackedStringArray("cubo")]
+layout_mode = 2
+script = ExtResource("2_0e48y")
+cubo = NodePath("../../3D/tela/parte 3D/mesh")
+
+[node name="Timer" type="Timer" parent="." unique_id=159487512]
+autostart = true

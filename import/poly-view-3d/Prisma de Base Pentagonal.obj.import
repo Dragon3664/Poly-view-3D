@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b2tl2mow78cfu"
+path="res://.godot/imported/Prisma de Base Pentagonal.obj-4e3aa8886839f89fb814a8e67a24b2e2.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Prisma de Base Pentagonal.obj-4e3aa8886839f89fb814a8e67a24b2e2.mesh"]
+
+source_file="res://Prisma de Base Pentagonal.obj"
+dest_files=["res://.godot/imported/Prisma de Base Pentagonal.obj-4e3aa8886839f89fb814a8e67a24b2e2.mesh", "res://.godot/imported/Prisma de Base Pentagonal.obj-4e3aa8886839f89fb814a8e67a24b2e2.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
